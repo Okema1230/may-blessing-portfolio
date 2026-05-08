@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>May Blessing | Community Manager Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#0b1020;
+color:white;
+overflow-x:hidden;
+position:relative;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:#6c63ff;
+filter:blur(180px);
+top:-150px;
+left:-150px;
+z-index:-1;
+opacity:.45;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:#00d2ff;
+filter:blur(180px);
+bottom:-150px;
+right:-150px;
+z-index:-1;
+opacity:.35;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+backdrop-filter:blur(12px);
+background:rgba(0,0,0,.25);
+z-index:1000;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+font-size:1.4rem;
+font-weight:700;
+}
+
+nav{
+display:flex;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:#ddd;
+font-size:.95rem;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00d2ff;
+}
+
+.hamburger{
+display:none;
+flex-direction:column;
+gap:5px;
+cursor:pointer;
+}
+
+.hamburger span{
+width:25px;
+height:3px;
+background:white;
+border-radius:10px;
+}
+
+section{
+padding:110px 8%;
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:4rem;
+font-weight:800;
+background:linear-gradient(90deg,#00d2ff,#6c63ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:1.2rem;
+color:#ccc;
+margin-top:15px;
+max-width:750px;
+}
+
+.btn{
+margin-top:25px;
+padding:14px 30px;
+border:none;
+border-radius:40px;
+background:linear-gradient(90deg,#00d2ff,#6c63ff);
+color:white;
+font-weight:600;
+cursor:pointer;
+text-decoration:none;
+}
+
+.section-title{
+font-size:2rem;
+margin-bottom:35px;
+position:relative;
+display:inline-block;
+}
+
+.section-title::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-10px;
+width:60%;
+height:4px;
+border-radius:10px;
+background:linear-gradient(90deg,#00d2ff,#6c63ff);
+}
+
+.glass{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+padding:30px;
+border-radius:22px;
+backdrop-filter:blur(18px);
+}
+
+p{
+line-height:1.9;
+color:#ddd;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:22px;
+}
+
+.card{
+background:rgba(255,255,255,.05);
+padding:25px;
+border-radius:22px;
+border:1px solid rgba(255,255,255,.08);
+transition:.35s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:#00d2ff;
+}
+
+.card h3{
+color:#00d2ff;
+margin-bottom:15px;
+}
+
+ul{
+padding-left:18px;
+line-height:1.8;
+color:#ddd;
+}
+
+.contact-box{
+display:flex;
+justify-content:center;
+gap:35px;
+flex-wrap:wrap;
+position:relative;
+}
+
+.contact-wrapper{
+position:relative;
+}
+
+.contact-icon{
+width:90px;
+height:90px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.1);
+cursor:pointer;
+transition:.35s;
+}
+
+.contact-icon:hover{
+transform:translateY(-5px) scale(1.05);
+border-color:#00d2ff;
+}
+
+.contact-popup{
+position:absolute;
+top:110px;
+left:50%;
+transform:translateX(-50%);
+background:#11192c;
+padding:14px;
+border-radius:16px;
+width:260px;
+text-align:center;
+border:1px solid rgba(255,255,255,.08);
+display:none;
+z-index:10;
+}
+
+.contact-popup.active{
+display:block;
+animation:fade .3s ease;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateX(-50%) translateY(-10px);
+}
+to{
+opacity:1;
+transform:translateX(-50%) translateY(0);
+}
+}
+
+.contact-popup p{
+margin-bottom:12px;
+font-size:.95rem;
+word-break:break-word;
+}
+
+.copy-btn{
+padding:10px 20px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#00d2ff,#6c63ff);
+color:white;
+cursor:pointer;
+font-size:.85rem;
+font-weight:600;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#aaa;
+border-top:1px solid rgba(255,255,255,.08);
+}
+
+@media(max-width:900px){
+
+nav{
+position:fixed;
+top:75px;
+right:-100%;
+width:250px;
+height:100vh;
+background:#11192c;
+flex-direction:column;
+padding:40px 25px;
+transition:.35s;
+}
+
+nav.active{
+right:0;
+}
+
+.hamburger{
+display:flex;
+}
+
+.hero h1{
+font-size:2.6rem;
+}
+
+.contact-popup{
+width:220px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">May Blessing</div>
+
+<nav id="navMenu">
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#achievements">Achievements</a>
+<a href="#tools">Tools</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hamburger" id="hamburger">
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+</header>
+
+<section class="hero">
+
+<h1>May Blessing</h1>
+
+<p>
+Community Manager | Moderator | Web3 Community Growth Specialist
+</p>
+
+<a href="#contact" class="btn">Hire Me</a>
+
+</section>
+
+<section id="about">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="glass">
+
+<p>
+I am a dedicated and results driven Community Manager and Moderator with over 3 years of experience building, managing, and scaling online communities. I specialize in creating structured, engaging environments that drive user retention, trust, and long term growth.
+
+<br><br>
+
+My approach combines professionalism, consistency, and creative engagement strategies to ensure every community I manage remains active, organized, and aligned with project goals.
+</p>
+
+</div>
+
+</section>
+
+<section id="services">
+
+<h2 class="section-title">What I Offer</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Community Moderation</h3>
+<p>
+I maintain structured, safe, and highly engaging communities by enforcing rules, managing conversations, and ensuring a positive environment that supports sustainable growth.
+</p>
+</div>
+
+<div class="card">
+<h3>Bot Development & Management</h3>
+<p>
+I develop and manage custom Telegram bots tailored to meet your community’s needs including automation, security, and engagement.
+</p>
+</div>
+
+<div class="card">
+<h3>Discord Server Creation & Management</h3>
+<p>
+I design and manage fully optimized Discord servers with proper structure, role management, and smooth community operations.
+</p>
+</div>
+
+<div class="card">
+<h3>Community Growth Strategy</h3>
+<p>
+I provide effective strategies to improve project visibility, engagement, retention, and overall community trust.
+</p>
+</div>
+
+<div class="card">
+<h3>Web3 Campaign Specialist</h3>
+<p>
+Experienced in managing Zealy campaigns, interactive community games, and high engagement Twitter/X threads.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="section-title">Core Skills & Expertise</h2>
+
+<div class="glass">
+
+<ul>
+<li>Telegram & Discord Community Management</li>
+<li>Conflict Resolution & Spam Control</li>
+<li>Engagement & Retention Strategies</li>
+<li>Telegram Bot Setup & Automation</li>
+<li>Content Writing (Announcements, Pinned Messages)</li>
+<li>Voice Chat Hosting</li>
+<li>Animated Sticker Creation</li>
+<li>Team Coordination (8 Active Chatters)</li>
+<li>Web3 Community Building</li>
+</ul>
+
+</div>
+
+</section>
+
+<section id="experience">
+
+<h2 class="section-title">Experience</h2>
+
+<div class="glass">
+
+<p><strong>Community Manager & Moderator</strong></p>
+<p>Freelance / Web3 & Online Projects</p>
+<p>Duration: 3+ Years</p>
+
+<br>
+
+<ul>
+<li>Managed and scaled multiple Telegram and Discord communities</li>
+<li>Led engagement campaigns and community events</li>
+<li>Supported Web3 project launches and growth phases</li>
+<li>Maintained organized, spam free, and active environments</li>
+<li>Coordinated teams to ensure consistent activity and responsiveness</li>
+</ul>
+
+</div>
+
+</section>
+
+<section id="achievements">
+
+<h2 class="section-title">Key Achievements</h2>
+
+<div class="grid">
+
+<div class="card">
+<p>Built and maintained highly active communities</p>
+</div>
+
+<div class="card">
+<p>Increased engagement and retention across multiple projects</p>
+</div>
+
+<div class="card">
+<p>Strengthened project credibility through professional moderation</p>
+</div>
+
+<div class="card">
+<p>Delivered consistent growth through strategic community management</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="tools">
+
+<h2 class="section-title">Tools & Platforms</h2>
+
+<div class="glass">
+
+<ul>
+<li>Telegram (Bots, Groups, Channels)</li>
+<li>Discord</li>
+<li>Zealy</li>
+<li>Twitter/X Community Campaigns</li>
+<li>Canva & Sticker Design Tools</li>
+</ul>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">Why Work With Me</h2>
+
+<div class="glass">
+
+<p>
+I don’t just manage communities, I build ecosystems where members feel engaged, valued, and motivated to stay active.
+
+<br><br>
+
+My approach combines strategy, consistency, and creativity to ensure your project stands out, maintains strong community trust, and experiences continuous growth.
+</p>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">Availability</h2>
+
+<div class="glass">
+<p>Available for full time, part time, and project based roles.</p>
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="section-title">Contact</h2>
+
+<div class="glass contact-box">
+
+<!-- TELEGRAM -->
+<div class="contact-wrapper">
+
+<div class="contact-icon" onclick="togglePopup('telegramPopup')">
+
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#29b6f6" viewBox="0 0 24 24">
+<path d="M9.993 15.674l-.396 5.572c.567 0 .813-.244 1.108-.537l2.657-2.54 5.506 4.03c1.01.557 1.723.264 1.995-.93l3.617-16.95c.34-1.57-.567-2.185-1.55-1.82L1.676 10.64c-1.51.59-1.49 1.43-.257 1.81l5.49 1.714L19.348 6.39c.587-.388 1.122-.173.683.215"/>
+</svg>
+
+</div>
+
+<div class="contact-popup" id="telegramPopup">
+<p id="telegramText">@MAY_bless3</p>
+
+<button class="copy-btn" onclick="copyText('telegramText', this)">
+Copy
+</button>
+</div>
+
+</div>
+
+<!-- EMAIL -->
+<div class="contact-wrapper">
+
+<div class="contact-icon" onclick="togglePopup('emailPopup')">
+
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="#ff6b6b" viewBox="0 0 24 24">
+<path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/>
+</svg>
+
+</div>
+
+<div class="contact-popup" id="emailPopup">
+<p id="emailText">blessingokema97@gmail.com</p>
+
+<button class="copy-btn" onclick="copyText('emailText', this)">
+Copy
+</button>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 May Blessing • Community Manager Portfolio
+</footer>
+
+<script>
+
+const hamburger=document.getElementById('hamburger');
+const navMenu=document.getElementById('navMenu');
+
+hamburger.addEventListener('click',(e)=>{
+e.stopPropagation();
+navMenu.classList.toggle('active');
+});
+
+document.querySelectorAll('nav a').forEach(link=>{
+link.addEventListener('click',()=>{
+navMenu.classList.remove('active');
+});
+});
+
+document.body.addEventListener('click',()=>{
+navMenu.classList.remove('active');
+
+document.querySelectorAll('.contact-popup').forEach(popup=>{
+popup.classList.remove('active');
+});
+});
+
+navMenu.addEventListener('click',(e)=>{
+e.stopPropagation();
+});
+
+document.querySelectorAll('.contact-wrapper').forEach(wrapper=>{
+wrapper.addEventListener('click',(e)=>{
+e.stopPropagation();
+});
+});
+
+function togglePopup(id){
+
+document.querySelectorAll('.contact-popup').forEach(popup=>{
+if(popup.id !== id){
+popup.classList.remove('active');
+}
+});
+
+document.getElementById(id).classList.toggle('active');
+
+}
+
+function copyText(id,button){
+
+const text=document.getElementById(id).innerText;
+
+navigator.clipboard.writeText(text);
+
+button.innerText='Copied!';
+
+setTimeout(()=>{
+button.innerText='Copy';
+},1500);
+
+}
+
+</script>
+
+</body>
+</html>
